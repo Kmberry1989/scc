@@ -150,3 +150,15 @@ well; no supports needed for the tile, tray, lid, pins, fob, faces, core,
 or caps. Container and cube parts are sized with 0.4 mm clearance per side
 for a sliding fit on a typical FDM printer; if your printer runs tight,
 scale the lid/caps up 1% rather than forcing the insert.
+
+## Preview compatibility and audit checks
+
+The 3D preview requires WebGL. If graphics initialization fails, the studio keeps CPU-based editing and STL exports available and shows an explanatory notice. Preview appearance and physical print fit still require separate verification. Invalid surfaces disable design exports until corrected.
+
+Custom equation powers associate to the right (`2^3^2 = 512`) and take precedence over unary minus (`-2^2 = -4`); parentheses remain available for explicit grouping.
+
+Run targeted checks without installing dependencies:
+
+```sh
+node --test tests/*.test.cjs tests/*.test.mjs
+```
